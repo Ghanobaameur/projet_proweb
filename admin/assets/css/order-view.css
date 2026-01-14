@@ -1,0 +1,401 @@
+/* =============================================
+   order-view.css - أنماط خاصة بصفحة عرض الطلبية
+============================================= */
+
+/* =====================
+   ORDER HEADER
+===================== */
+.order-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.order-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.order-title i {
+  font-size: 28px;
+  color: #f9b000;
+}
+
+.order-title h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.order-status-badge {
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.order-status-badge i {
+  font-size: 16px;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #fff;
+}
+
+.status-processing {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+}
+
+.status-completed {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+}
+
+.status-cancelled {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+/* =====================
+   ORDER DETAILS
+===================== */
+.order-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-box {
+  background: #fff;
+  padding: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  overflow: hidden;
+  width: 100%;
+}
+
+.box-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 25px;
+  background: linear-gradient(135deg, #f9fafb, #fff);
+  border-bottom: 2px solid #f9b000;
+}
+
+.box-header i {
+  font-size: 22px;
+  color: #f9b000;
+}
+
+.box-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.info-content {
+  padding: 25px;
+  overflow-x: auto;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px 0;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-weight: 600;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+  max-width: 150px;
+  flex-shrink: 0;
+}
+
+.info-row .label i {
+  color: #f9b000;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.info-row .value {
+  color: #111827;
+  text-align: right;
+  flex: 1;
+  font-weight: 500;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  line-height: 1.6;
+  hyphens: auto;
+}
+
+/* =====================
+   ORDER ITEMS TABLE
+===================== */
+.qty-badge {
+  background: #f9b000;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.item-total {
+  color: #f9b000;
+  font-weight: 700;
+}
+
+.total-label {
+  text-align: right;
+  font-weight: 700;
+  color: #111827;
+  font-size: 16px;
+}
+
+.total-label i {
+  color: #f9b000;
+  margin-right: 8px;
+}
+
+.total-amount {
+  font-weight: 700;
+  color: #f9b000;
+  font-size: 18px;
+}
+
+/* =====================
+   STATUS UPDATE FORM
+===================== */
+.status-update-box {
+  background: linear-gradient(135deg, #fff, #fefce8);
+}
+
+.status-form {
+  padding: 25px;
+}
+
+.status-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.status-option {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.status-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 15px;
+  border-radius: 15px;
+  border: 3px solid #e5e7eb;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.option-content i {
+  font-size: 28px;
+  transition: all 0.3s ease;
+}
+
+.option-content span {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+/* ===== Pending Style ===== */
+.status-option.status-pending .option-content i {
+  color: #f59e0b;
+}
+
+.status-option.status-pending.active .option-content,
+.status-option.status-pending input[type="radio"]:checked ~ .option-content {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  box-shadow: 0 8px 20px rgba(245,158,11,0.3);
+  transform: translateY(-3px);
+}
+
+.status-option.status-pending.active .option-content span,
+.status-option.status-pending input[type="radio"]:checked ~ .option-content span {
+  color: #92400e;
+}
+
+/* ===== Processing Style ===== */
+.status-option.status-processing .option-content i {
+  color: #3b82f6;
+}
+
+.status-option.status-processing.active .option-content,
+.status-option.status-processing input[type="radio"]:checked ~ .option-content {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+  transform: translateY(-3px);
+}
+
+.status-option.status-processing.active .option-content span,
+.status-option.status-processing input[type="radio"]:checked ~ .option-content span {
+  color: #1e40af;
+}
+
+/* ===== Completed Style ===== */
+.status-option.status-completed .option-content i {
+  color: #22c55e;
+}
+
+.status-option.status-completed.active .option-content,
+.status-option.status-completed input[type="radio"]:checked ~ .option-content {
+  border-color: #22c55e;
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  box-shadow: 0 8px 20px rgba(34,197,94,0.3);
+  transform: translateY(-3px);
+}
+
+.status-option.status-completed.active .option-content span,
+.status-option.status-completed input[type="radio"]:checked ~ .option-content span {
+  color: #166534;
+}
+
+/* ===== Cancelled Style ===== */
+.status-option.status-cancelled .option-content i {
+  color: #ef4444;
+}
+
+.status-option.status-cancelled.active .option-content,
+.status-option.status-cancelled input[type="radio"]:checked ~ .option-content {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  box-shadow: 0 8px 20px rgba(239,68,68,0.3);
+  transform: translateY(-3px);
+}
+
+.status-option.status-cancelled.active .option-content span,
+.status-option.status-cancelled input[type="radio"]:checked ~ .option-content span {
+  color: #991b1b;
+}
+
+/* Hover Effects */
+.status-option:hover .option-content {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.status-option.active:hover .option-content,
+.status-option input[type="radio"]:checked:hover ~ .option-content {
+  transform: translateY(-3px);
+}
+
+/* =====================
+   UPDATE BUTTON
+===================== */
+.btn-update-status {
+  width: 100%;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #f9b000, #e5a900);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(249,176,0,0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-update-status:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(249,176,0,0.5);
+}
+
+.btn-update-status i {
+  font-size: 16px;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .order-header-box {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .info-row .label {
+    min-width: auto;
+    max-width: 100%;
+  }
+  
+  .info-row .value {
+    text-align: left;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .status-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .status-options {
+    grid-template-columns: 1fr;
+  }
+}

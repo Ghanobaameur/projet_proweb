@@ -233,11 +233,31 @@ body {
   padding: 20px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
   overflow-x: auto;
+  width: 100%;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .products-table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 600px;
 }
 
 .products-table th {
@@ -486,6 +506,7 @@ body {
   border-radius: 18px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
   overflow: hidden;
+  width: 100%;
 }
 
 .box-header {
@@ -510,14 +531,17 @@ body {
 
 .info-content {
   padding: 25px;
+  overflow-x: auto;
 }
 
 .info-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   padding: 15px 0;
   border-bottom: 1px solid #f1f5f9;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
 .info-row:last-child {
@@ -530,12 +554,15 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 140px;
+  min-width: 120px;
+  max-width: 150px;
+  flex-shrink: 0;
 }
 
 .info-row .label i {
   color: #f9b000;
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 .info-row .value {
@@ -543,6 +570,12 @@ body {
   text-align: right;
   flex: 1;
   font-weight: 500;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  line-height: 1.6;
+  hyphens: auto;
 }
 
 /* Qty Badge */
@@ -601,7 +634,9 @@ body {
 }
 
 .status-option input[type="radio"] {
-  display: none;
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .option-content {
@@ -626,6 +661,8 @@ body {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  color: #6b7280;
+  transition: all 0.3s ease;
 }
 
 /* Pending Style */
@@ -633,14 +670,16 @@ body {
   color: #f59e0b;
 }
 
-.status-option.status-pending.active .option-content {
+.status-option.status-pending.active .option-content,
+.status-option.status-pending input[type="radio"]:checked ~ .option-content {
   border-color: #f59e0b;
   background: linear-gradient(135deg, #fef3c7, #fde68a);
   box-shadow: 0 8px 20px rgba(245,158,11,0.3);
   transform: translateY(-3px);
 }
 
-.status-option.status-pending.active .option-content span {
+.status-option.status-pending.active .option-content span,
+.status-option.status-pending input[type="radio"]:checked ~ .option-content span {
   color: #92400e;
 }
 
@@ -649,14 +688,16 @@ body {
   color: #3b82f6;
 }
 
-.status-option.status-processing.active .option-content {
+.status-option.status-processing.active .option-content,
+.status-option.status-processing input[type="radio"]:checked ~ .option-content {
   border-color: #3b82f6;
   background: linear-gradient(135deg, #dbeafe, #bfdbfe);
   box-shadow: 0 8px 20px rgba(59,130,246,0.3);
   transform: translateY(-3px);
 }
 
-.status-option.status-processing.active .option-content span {
+.status-option.status-processing.active .option-content span,
+.status-option.status-processing input[type="radio"]:checked ~ .option-content span {
   color: #1e40af;
 }
 
@@ -665,14 +706,16 @@ body {
   color: #22c55e;
 }
 
-.status-option.status-completed.active .option-content {
+.status-option.status-completed.active .option-content,
+.status-option.status-completed input[type="radio"]:checked ~ .option-content {
   border-color: #22c55e;
   background: linear-gradient(135deg, #dcfce7, #bbf7d0);
   box-shadow: 0 8px 20px rgba(34,197,94,0.3);
   transform: translateY(-3px);
 }
 
-.status-option.status-completed.active .option-content span {
+.status-option.status-completed.active .option-content span,
+.status-option.status-completed input[type="radio"]:checked ~ .option-content span {
   color: #166534;
 }
 
@@ -681,14 +724,16 @@ body {
   color: #ef4444;
 }
 
-.status-option.status-cancelled.active .option-content {
+.status-option.status-cancelled.active .option-content,
+.status-option.status-cancelled input[type="radio"]:checked ~ .option-content {
   border-color: #ef4444;
   background: linear-gradient(135deg, #fee2e2, #fecaca);
   box-shadow: 0 8px 20px rgba(239,68,68,0.3);
   transform: translateY(-3px);
 }
 
-.status-option.status-cancelled.active .option-content span {
+.status-option.status-cancelled.active .option-content span,
+.status-option.status-cancelled input[type="radio"]:checked ~ .option-content span {
   color: #991b1b;
 }
 
@@ -696,6 +741,11 @@ body {
 .status-option:hover .option-content {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.status-option.active:hover .option-content,
+.status-option input[type="radio"]:checked:hover ~ .option-content {
+  transform: translateY(-3px);
 }
 
 /* Update Button */
@@ -729,6 +779,39 @@ body {
 }
 
 /* =====================
+   DASHBOARD LINK CARDS
+===================== */
+.cards a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card.card-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.card.card-link:hover {
+  text-decoration: none;
+}
+
+.card-number {
+  font-size: 34px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: #111827;
+}
+
+.card-title {
+  font-size: 14px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =====================
    RESPONSIVE
 ===================== */
 @media (max-width: 768px) {
@@ -746,16 +829,40 @@ body {
   
   .info-row {
     flex-direction: column;
-    gap: 5px;
+    gap: 8px;
+  }
+  
+  .info-row .label {
+    min-width: auto;
+    max-width: 100%;
   }
   
   .info-row .value {
     text-align: left;
+    width: 100%;
   }
   
   .page-header {
     flex-direction: column;
     gap: 15px;
     text-align: center;
+  }
+  
+  .order-header-box {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .status-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .status-options {
+    grid-template-columns: 1fr;
   }
 }

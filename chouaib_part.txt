@@ -1,0 +1,764 @@
+html :
+Chouaib, [1/7/2026 9:23 PM]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chouaib_ghani_Eco</title>
+
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+
+
+
+</head>
+<body>
+    <header>
+        <div class="container top-nav">
+            <a href="#" class="logo"><img src="img/logo-black.png" alt=""></a>
+             
+            <form action="" class="search">
+                <input type="search" placeholder="search for products...">
+              <button type="submit">Search</button>
+            </form>
+
+            <div class="cart_header">
+                <div onclick="open_Cart()"  class="icon_cart">
+                   <i class="fa-solid fa-bag-shopping"></i>
+
+                   <span class="count_items">0</span>
+                </div>
+                <div class="tottal_price">
+                    <p>My Carte:</p>
+                    <p class="price_cart_head">$0</p>
+                </div>
+            </div> 
+        </div>
+
+       <nav>
+  <div class="container .top-nav">
+    <ul>
+      <li class="active"><a href="#">home</a></li>
+      <li><a href="#">all products</a></li>
+      <li><a href="#">about us</a></li>
+      <li><a href="#">contact</a></li>
+    </ul>
+
+    <div class="login signup">
+      <a href="#">login <i class="fa-solid fa-arrow-right-to-bracket"></i></a>
+      <a href="#">signup <i class="fa-solid fa-user-plus"></i></a>
+    </div>
+  </div>
+</nav>
+
+            
+    </header>
+    <div class="Cart">
+        <div class="top_Cart">
+            <h3>MY Carte<span>(OIteam in Cart)</span></h3>
+            <span onclick=" close_Cart()" class="close_Cart"><i class="fa-jelly-fill fa-regular fa-circle-xmark"></i></span>
+        </div>
+
+        <div class="items_in_Cart">
+            <div class="item_Cart">
+                <img src="img/product/product-1.jpg" alt="">
+                <div class="content">
+                    <h4>Lorem ipsum dolor,
+                        adipisicing elite. </h4>
+                        <p class="price_Cart">140$</p>
+                </div>
+                <button class="Delete_item"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+             <div class="item_Cart">
+                <img src="img/product/product-2.jpg" alt="">
+                <div class="content">
+                    <h4>Lorem ipsum dolor,
+                        adipisicing elite. </h4>
+                        <p class="price_Cart">140$</p>
+                </div>
+                <button class="Delete_item"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+        </div>
+
+            <div class="button_Cart">
+                <div class="total">
+                    <p>Cart subtotal</p>
+                    <p class="price_Cart_total">$0</p>
+                </div>
+
+            <div class="button_Cart">
+                <a href="#"class="btn_Cart"> proceed to check out</a>*
+                <button class="btn_cart trans_bg">shop more</button>
+            </div>
+            </div>
+        </div>
+        <section class="slider">
+            <div class="container">
+                <div class="side_bar">
+                    <h2><i class="fa-solid fa-bars"></i> Shop By derparement</h2>
+                    <a href="#">All categories</a>
+                    <a href="#">Best seller products</a>
+                    <a href="#">New arrivals</a>
+                    <a href="#">Top 10 offre</a>
+                    <a href="#">Phone & tablette</a>
+                    <a href="#">electronic and Digital</a>
+                    <a href="#">Fashion & clothings</a>
+                    <a href="#">Jewelry & watch</a>
+                    <a href="#">TV & audio</a>
+                </div>
+
+Chouaib, [1/7/2026 9:23 PM]
+<div class="slide-swp mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <a href="#"><img src="img/slider-01.jpg" alt=""></a>
+      </div>
+       <div class="swiper-slide">
+        <a href="#"><img src="img/slider-02.jpg" alt=""></a>
+      </div>
+       <div class="swiper-slide">
+        <a href="#"><img src="img/slider-02.jpg" alt=""></a>
+      </div>
+     
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+        
+        
+       
+     
+            </div>
+        </section>
+
+        <section class="features">
+        <div class="container">
+            <div class="features_items">
+                <img src="img/features1.png" alt="">
+                <div class="text">
+                    <h4>Free Shipping</h4>
+                    <p>Free Shipping on all order</p>
+                </div>
+            </div>
+                <div class="features_items">
+                <img src="img/features2.png" alt="">
+                <div class="text">
+                    <h4>Free Shipping</h4>
+                    <p>Free Shipping on all order</p>
+                </div>
+            </div>
+                <div class="features_items">
+                <img src="img/features3.png" alt="">
+                <div class="text">
+                    <h4>Free Shipping</h4>
+                    <p>Free Shipping on all order</p>
+                </div>
+            </div>
+                <div class="features_items">
+                <img src="img/features4.png" alt="">
+                <div class="text">
+                    <h4>Free Shipping</h4>
+                    <p>Free Shipping on all order</p>
+                </div>
+            </div>
+                <div class="features_items">
+                <img src="img/features5.png" alt="">
+                <div class="text">
+                    <h4>Free Shipping</h4>
+                    <p>Free Shipping on all order</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="banner">
+            <div class="container">
+                <div class="banner_img">
+                    <div class="glasse_hover"></div>
+                    <a href="#"> </a>
+                        <img src="img/banner/banner-1.jpg"alt="">
+                   
+                
+                </div>
+                 <div class="banner_img">
+                    <div class="glasse_hover"></div>
+                    <a href="#"> </a>
+                        <img src="img/banner/banner-2.jpg"alt="">
+                   
+                
+                </div>
+                 <div class="banner_img">
+                    <div class="glasse_hover"></div>
+                    <a href="#"> </a>
+                        <img src="img/banner/banner-3.jpg"alt="">
+                   
+                
+                </div>
+            </div>
+        </section>
+
+         <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      pagination: {
+        el: ".swiper-pagination",
+        dynamicBullests: true,
+        clickable: true,
+      },
+      autoplay:{
+        deplay:2000,
+      },
+      loop:true,
+    });
+  </script>
+ 
+ <script src="js/main.js"></script>
+   
+        
+
+    </div>
+    
+</body>
+</html>
+
+
+css :
+
+Chouaib, [1/7/2026 9:24 PM]
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  font-family: 'Rubik', sans-serif;
+}
+
+:root{
+  --main-color:#fcb700;
+  --dark-color:#222222;
+  --dark-red:#cc1111;
+  --parg-color:#666666;
+  --border-color:#6666662a;
+}
+
+body{
+  background: #f5f6f9;
+  margin-top: 180px;
+}
+
+h1,h2,h3,h4,h5,h6{
+  color: var(--dark-color);
+}
+
+p{
+  color: var(--parg-color);
+}
+
+.container{
+  width: 75%;
+  margin: auto;
+}
+
+@media(max-width:768px){
+  .container{
+    width: 90%;
+  }
+}
+
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 10px 0;
+}
+
+header .top-nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+header .top-nav .logo img{
+  width: 150px;
+}
+
+header .top-nav .search{
+  flex: 1;
+  max-width: 500px;
+  border: 2px solid var(--main-color);
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+header .top-nav .search input{
+  width: 100%;
+  padding: 12px 140px 12px 15px;
+  outline: none;
+  border: none;
+  font-size: 14px;
+}
+
+header .top-nav .search button{
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 100%;
+  background-color: var(--main-color);
+  border: none;
+  color: var(--dark-color);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+header .top-nav .cart_header{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header .top-nav .cart_header .icon_cart{
+  position: relative;
+}
+
+header .top-nav .cart_header i{
+  color: var(--dark-color);
+  font-size: 20px;
+  border: 1px solid var(--border-color);
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+header .top-nav .cart_header i:hover{
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+header .top-nav .cart_header .count_items{
+  position: absolute;
+  top: -5px;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: #fff;
+  text-align: center;
+  line-height: 20px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+}
+
+header .top-nav .cart_header .total_price{
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+header nav{
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+}
+
+header nav .container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+header nav ul{
+  display: flex;
+  gap: 40px;
+}
+
+header nav ul li{
+  position: relative;
+  padding: 5px 0;
+}
+
+header nav ul li a{
+  color: var(--dark-color);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+header nav ul li::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left:0;
+  width: 0%;
+  height: 2px;
+  background: var(--main-color);
+  transition: 0.3s ease-in-out;
+}
+
+header nav ul li:hover::after,
+header nav ul li.active::after{
+  width: 100%;
+}
+
+header nav .login.signup{
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+header nav .login.signup a{
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+header nav .login.signup a:hover{
+  color: var(--main-color);
+}
+
+
+@media(max-width:768px){
+  header .top-nav{
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  header .top-nav .search{
+    width: 100%;
+  }
+
+  header nav .container{
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header nav ul{
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header nav .login.signup{
+    justify-content: flex-start;
+  }
+}
+.Cart{
+  position: fixed;
+  top: 0;
+  right: -400px;
+  bottom: 0;
+  background: #fff;
+  z-index: 1100;
+  padding: 30px;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 400px;
+  transition: 0.8s ease;
+ 
+}
+.Cart.active{
+  right: 0;
+
+}
+
+Chouaib, [1/7/2026 9:24 PM]
+.Cart .top_Cart{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+}
+.Cart .top_Cart .close_Cart{
+  font-size: 35px;
+  cursor: pointer;
+}
+.Cart .top_Cart h3{
+  font-size: 18px;
+}
+.Cart .top_Cart h3 span{
+  font-size: 14px;
+  color: var(--parg-color);
+  font-weight: normal;
+
+}
+.Cart .items_in_Cart{
+  padding: 20px 0;
+border-block: 1px solid var(--border-color);
+margin-block: 20px;
+height: 1%;
+}
+.Cart .item_Cart{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+.Cart .item_Cart:last-child{
+  margin-bottom: 0;
+}
+.Cart .item_Cart img{
+  width: 100px;
+
+}
+.Cart .item_Cart h4{
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.Cart .item_Cart .Delete_item{
+  outline: none;
+  border: none;
+}
+.Cart .item_Cart .Delete_item i{
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.Cart .item_Cart .Delete_item i:hover{
+  color: var(--dark-red);
+  transform: scale(1.2);
+}
+
+.Cart .button_Cart .total{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 18px;
+}
+
+
+Cart .button_Cart button {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.Cart .button_Cart .total .price_Cart_total{
+ display: flex;
+flex-direction: column;
+  gap: 20px;
+}
+.Cart .button_Cart .btp_Cart{
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  color: var(--dark-color);
+  padding: 15px 0;
+  text-align: center;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: var(--main-color);
+  transition: 0.3s ease;
+}
+
+.Cart .button_Cart a{
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 2px solid var(--main-color);
+  padding: 14px 0;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-color);
+  background: #fff;
+  transition: 0.3s ease;
+}
+.Cart .button_Cart .trans_bg{
+  background: transparent;
+}
+
+.Cart .button_Cart a:hover{
+  background: var(--main-color);
+  color: #fff;
+}
+
+.slider .container{
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider .container .side_bar{
+  width: 300px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.slider .container .side_bar h2{
+  padding: 20px 15px;
+  display: flex;
+  gap: 15px;
+align-items: center;
+font-size: 18px;
+}
+.slider .container .side_bar a{
+  padding: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-color);
+  border-top: 1px solid var(--border-color);
+}
+.slider .container .side_bar a:hover{
+ color: var(--main-color);
+
+}
+.slider .container .slide-swp{
+  width: calc(100% - 350px);
+  overflow: hidden;
+  position: relative;
+
+}
+.slider .container .slide-swp img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+
+}
+.slider .container .slide-swp .swiper-pagination span{
+  background: #fff;
+  opacity: 1;
+ 
+}
+
+.swiper-pagination-bullet-active{
+  background: var(--main-color);
+  width: 35px !important;
+  height: 8px !important;
+  border-radius: 30px !important;
+
+}
+.features{
+  margin: 50px 0;
+}
+
+.features .container{
+  display: flex;
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 5px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.features .container .features_items{
+  width: 18%;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+}
+.features .container .features_items img{
+  width: 50px;
+}
+.features .container .features_items h4{
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.features .container .features_items p{
+  font-size: 12px;
+
+}
+.banner{
+  margin: 50px;
+}
+
+.banner .container{
+  display: flex;
+  justify-content: space-between;
+}
+.banner .container .banner_img{
+  width: 32%;
+  position: relative;
+}
+
+.banner .container .banner_img img{
+  width: 100%;
+}
+
+.banner .glasse_hover{
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  
+}
+
+Chouaib, [1/7/2026 9:24 PM]
+.banner .glasse_hover::after{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(50deg , transparent 50% ,
+  rgba(255,255,255,0.1) 60% ,rgba(255 ,255,255,0.5) 70% ,
+  transparent 71%);
+  background-size: 200% 100%;;
+  background-position: 200% 0;
+  z-index: 90;
+  transition: 0.8s;
+
+}
+
+.banner .banner_img:hover .glasse_hover:after{
+  background-position: -20% 0;
+
+
+}
+.banner .banner_img a{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100%;
+  
+}
+
+
+
+js :
+
+var Cart = document.querySelector('.Cart');
+
+function open_Cart(){
+    Cart.classList.add("active")
+}
+function close_Cart(){
+    Cart.classList.remove("active")
+}

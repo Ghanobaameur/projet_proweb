@@ -1,0 +1,695 @@
+index.php :
+<?php
+session_start();
+if (isset($_SESSION['admin'])) {
+  header("Location: dashboard.php");
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | TOPICO</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="login-page">
+
+<form class="login-box" method="POST" action="login.php">
+  <h2>TOPICO Admin</h2>
+
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="password" name="password" placeholder="Password" required>
+
+  <button type="submit">Login</button>
+
+  <?php if (isset($_GET['error'])): ?>
+    <p class="error">Invalid login</p>
+  <?php endif; ?>
+</form>
+
+</body>
+</html>
+
+dashboard.php :
+<?php include "auth.php"; ?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="admin-container">
+  <?php include "includes/sidebar.php"; ?>
+
+  <main class="main">
+    <?php include "includes/header.php"; ?>
+
+    <div class="cards">
+      <div class="card">Products: 120</div>
+      <div class="card">Orders: 34</div>
+      <div class="card">Users: 18</div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
+
+auth.php :
+
+<?php
+session_start();
+if (!isset($_SESSION['admin'])) {
+  header("Location: index.php");
+  exit;
+}
+
+db.php :
+<?php
+$host = "localhost";
+$user = "root";
+$pass = ""; // في XAMPP غالبًا فارغة
+$db   = "topico";
+
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+  die("DB Connection Failed: " . $conn->connect_error);
+}
+
+
+login.php :
+<?php
+session_start();
+require "db.php";
+
+$username = $_POST['username'];
+$password = md5($_POST['password']);
+
+$stmt = $conn->prepare(
+  "SELECT id FROM admins WHERE username=? AND password=?"
+);
+$stmt->bind_param("ss", $username, $password);
+$stmt->execute();
+$stmt->store_result();
+
+if ($stmt->num_rows === 1) {
+  $_SESSION['admin'] = $username;
+  header("Location: dashboard.php");
+} else {
+  header("Location: index.php?error=1");
+}
+
+
+logout.php :
+<?php
+session_start();
+session_destroy();
+header("Location: index.php");
+
+
+product-add.php :
+<?php
+include "auth.php";
+include "db.php";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+  $name   = $_POST['name'];
+  $price  = $_POST['price'];
+  $status = $_POST['status'];
+
+  $imageName = null;
+  if (!empty($_FILES['image']['name'])) {
+    $imageName = time() . "_" . $_FILES['image']['name'];
+    move_uploaded_file(
+      $_FILES['image']['tmp_name'],
+      "uploads/" . $imageName
+    );
+  }
+
+  $stmt = $conn->prepare(
+    "INSERT INTO products (name, price, status, image) VALUES (?,?,?,?)"
+  );
+  $stmt->bind_param("sdss", $name, $price, $status, $imageName);
+  $stmt->execute();
+
+  header("Location: products.php");
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+<?php include "includes/sidebar.php"; ?>
+
+<main class="main">
+<?php include "includes/header.php"; ?>
+
+<h2>Add Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form-box">
+  <input type="text" name="name" placeholder="Product name" required>
+  <input type="number" step="0.01" name="price" placeholder="Price" required>
+
+  <select name="status">
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+  </select>
+
+  <input type="file" name="image">
+
+  <button class="btn">Save</button>
+</form>
+
+</main>
+</div>
+
+</body>
+</html>
+
+
+product-delete.php :
+<?php
+include "auth.php";
+include "db.php";
+
+$id = (int)$_GET['id'];
+
+$conn->query("DELETE FROM products WHERE id=$id");
+
+header("Location: products.php");
+
+
+product-edit.php :
+<?php
+include "auth.php";
+include "db.php";
+
+$id = (int)$_GET['id'];
+$product = $conn->query("SELECT * FROM products WHERE id=$id")->fetch_assoc();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+  $name   = $_POST['name'];
+  $price  = $_POST['price'];
+  $status = $_POST['status'];
+
+  if (!empty($_FILES['image']['name'])) {
+    $imageName = time() . "_" . $_FILES['image']['name'];
+    move_uploaded_file($_FILES['image']['tmp_name'], "uploads/".$imageName);
+
+    $stmt = $conn->prepare(
+      "UPDATE products SET name=?, price=?, status=?, image=? WHERE id=?"
+    );
+    $stmt->bind_param("sdssi", $name, $price, $status, $imageName, $id);
+  } else {
+    $stmt = $conn->prepare(
+      "UPDATE products SET name=?, price=?, status=? WHERE id=?"
+    );
+    $stmt->bind_param("sdsi", $name, $price, $status, $id);
+  }
+
+  $stmt->execute();
+  header("Location: products.php");
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+<?php include "includes/sidebar.php"; ?>
+
+<main class="main">
+<?php include "includes/header.php"; ?>
+
+<h2>Edit Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form-box">
+  <input type="text" name="name" value="<?= htmlspecialchars($product['name']) ?>" required>
+  <input type="number" step="0.01" name="price" value="<?= $product['price'] ?>" required>
+
+  <select name="status">
+    <option value="active" <?= $product['status']=='active'?'selected':'' ?>>Active</option>
+    <option value="inactive" <?= $product['status']=='inactive'?'selected':'' ?>>Inactive</option>
+  </select>
+
+  <input type="file" name="image">
+
+  <button class="btn">Update</button>
+</form>
+
+</main>
+</div>
+
+</body>
+</html>
+
+
+products.php :
+<?php
+include "auth.php";
+include "db.php";
+
+$result = $conn->query("SELECT * FROM products ORDER BY id DESC");
+?>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+  <?php include "includes/sidebar.php"; ?>
+
+  <main class="main">
+    <?php include "includes/header.php"; ?>
+
+    <div class="page-header">
+      <h2>Products</h2>
+      <a href="product-add.php" class="btn">+ Add Product</a>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        <?php while ($row = $result->fetch_assoc()): ?>
+          <tr>
+            <td><?= $row['id'] ?></td>
+            <td>
+              <?php if ($row['image']): ?>
+                <img src="uploads/<?= $row['image'] ?>" class="product-img">
+              <?php else: ?>
+                —
+              <?php endif; ?>
+            </td>
+            <td><?= htmlspecialchars($row['name']) ?></td>
+            <td><?= $row['price'] ?> DA</td>
+            <td>
+              <span class="status <?= $row['status'] ?>">
+                <?= ucfirst($row['status']) ?>
+              </span>
+            </td>
+            <td>
+              <a href="product-edit.php?id=<?= $row['id'] ?>" class="action edit">Edit</a>
+              <a href="product-delete.php?id=<?= $row['id'] ?>"
+                 class="action delete"
+                 onclick="return confirm('Delete this product?')">
+                 Delete
+              </a>
+            </td>
+          </tr>
+        <?php endwhile; ?>
+
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
+
+includes\header.php :
+<header class="header">
+  <h1>Admin Panel</h1>
+</header>
+
+
+includes\sidebar.php :
+<aside class="sidebar">
+  <h2>TOPICO</h2>
+  <ul>
+    <li><a href="dashboard.php">Dashboard</a></li>
+    <li><a href="products.php">Products</a></li>
+    <li><a href="orders.php">Orders</a></li>
+    <li><a href="users.php">Users</a></li>
+    <li class="logout"><a href="logout.php">Logout</a></li>
+  </ul>
+</aside>
+
+
+assets\css\admin.css :
+/* =====================
+   GLOBAL
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f4f6f8;
+  color: #111827;
+}
+
+/* =====================
+   LOGIN PAGE
+===================== */
+.login-page {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f9b000, #ffd15c);
+}
+
+.login-box {
+  background: #fff;
+  padding: 40px;
+  width: 340px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.login-box p {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+.login-box input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #f9b000;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #f9b000;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  background: #e0a100;
+}
+
+/* =====================
+   ADMIN LAYOUT
+===================== */
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =====================
+   SIDEBAR
+===================== */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #111827, #0f172a);
+  color: #fff;
+  padding: 25px 20px;
+}
+
+.sidebar h2 {
+  color: #f9b000;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 15px;
+  border-radius: 10px;
+  color: #cbd5f5;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #1f2937;
+  color: #fff;
+}
+
+.sidebar .logout a {
+  color: #f87171;
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  background: #fff;
+  padding: 18px 25px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* =====================
+   DASHBOARD CARDS
+===================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.card p {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 20px;
+  }
+}
+/* =====================
+   PAGE HEADER
+===================== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* =====================
+   BUTTON
+===================== */
+.btn {
+  background: #f9b000;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #e0a100;
+}
+
+/* =====================
+   TABLE
+===================== */
+.table-wrapper {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products-table th {
+  text-align: left;
+  font-size: 13px;
+  color: #6b7280;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.products-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.products-table tr:hover {
+  background: #f9fafb;
+}
+
+/* =====================
+   PRODUCT IMAGE
+===================== */
+.product-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* =====================
+   STATUS
+===================== */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* =====================
+   ACTIONS
+===================== */
+.action {
+  margin-right: 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.action.edit {
+  color: #2563eb;
+}
+
+.action.delete {
+  color: #dc2626;
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+/* =====================
+   FORM STYLES
+===================== */
+.form-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
