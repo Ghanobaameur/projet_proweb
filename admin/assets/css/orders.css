@@ -1,0 +1,77 @@
+/* =============================================
+   orders.css - أنماط خاصة بصفحة الطلبات
+============================================= */
+
+/* =====================
+   CUSTOMER INFO
+===================== */
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.customer-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+.customer-email {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* =====================
+   ORDER DETAILS
+===================== */
+.order-id {
+  font-weight: 600;
+  color: #111827;
+}
+
+.order-total {
+  font-weight: 600;
+  color: #f9b000;
+  font-size: 15px;
+}
+
+.order-date {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.order-date small {
+  display: block;
+  margin-top: 3px;
+  color: #9ca3af;
+}
+
+/* =====================
+   ROW INTERACTIONS
+===================== */
+.products-table tbody tr {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.products-table tbody tr:hover {
+  background: #f9fafb;
+  transform: translateX(2px);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .customer-info {
+    gap: 2px;
+  }
+  
+  .customer-email {
+    font-size: 11px;
+  }
+  
+  .order-total {
+    font-size: 14px;
+  }
+}

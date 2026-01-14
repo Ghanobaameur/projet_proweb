@@ -1,0 +1,1082 @@
+includes/header.php :
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chouaib Eco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+</head>
+<body>
+
+<header>
+  <div class="container top-nav">
+    <!-- LOGO -->
+    <a href="index.php" class="logo">
+      <img src="assets/img/logo-black.png" alt="Chouaib Eco Logo">
+    </a>
+
+    <!-- SEARCH FORM -->
+    <form class="search" action="all-products.php" method="get">
+      <input type="search" name="q" placeholder="Search for products...">
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- CART -->
+    <div class="cart_header">
+      <div onclick="open_Cart()" class="icon_cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="count_items">0</span>
+      </div>
+      <div class="total_price">
+        <p>My Cart:</p>
+        <p class="price_cart_head">0 DA</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container">
+      <ul>
+        <li class="active"><a href="index.php">Home</a></li>
+        <li><a href="all-products.php">All Products</a></li>
+        <li><a href="about-us.php">About Us</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- CART SIDEBAR -->
+<div class="Cart">
+  <div class="top_Cart">
+    <h3>My Cart <span>(0 items)</span></h3>
+    <span class="close_Cart" onclick="close_Cart()">&times;</span>
+  </div>
+  <div class="items_in_Cart">
+    <p>Your cart is empty</p>
+  </div>
+  <div class="button_Cart">
+    <div class="total">
+      <span>Total:</span>
+      <span class="price_Cart_total">0 DA</span>
+    </div>
+    <a href="cart.php">View Cart</a>
+    <button class="btp_Cart">Checkout</button>
+  </div>
+</div>
+///////////////////////////////////////
+includes/footer.php :
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+new Swiper(".mySwiper", {
+  pagination: { el: ".swiper-pagination", clickable: true },
+  autoplay: { delay: 2000 },
+  loop: true
+});
+</script>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+//////////////////////////////////////
+index.php :
+<?php
+require 'db.php';             // تعريف $pdo من PDO
+require 'includes/header.php';
+?>
+
+<!-- PRODUCTS SECTION -->
+<section class="products">
+  <div class="container">
+    <h2>Our Products</h2>
+    <div class="products_grid">
+
+      <?php
+      // جلب المنتجات النشطة من قاعدة البيانات باستخدام PDO
+      $stmt = $pdo->prepare("
+          SELECT id, name, price, image 
+          FROM products 
+          WHERE status = 'active'
+          ORDER BY created_at DESC
+      ");
+      $stmt->execute();
+      $products = $stmt->fetchAll();
+
+      if ($products):
+        foreach ($products as $product):
+      ?>
+
+          <div class="product-card">
+            <a href="product.php?id=<?= $product['id'] ?>" class="product-img">
+              <?php if ($product['image'] && file_exists("admin/uploads/".$product['image'])): ?>
+                <img src="admin/uploads/<?= htmlspecialchars($product['image']) ?>"
+                     alt="<?= htmlspecialchars($product['name']) ?>">
+              <?php else: ?>
+                <img src="assets/img/no-image.png" alt="No Image">
+              <?php endif; ?>
+            </a>
+
+            <div class="product-info">
+              <h4><?= htmlspecialchars($product['name']) ?></h4>
+              <p class="price"><?= number_format($product['price'], 2) ?> DA</p>
+              <a href="product.php?id=<?= $product['id'] ?>" class="btn">
+                View Product
+              </a>
+            </div>
+          </div>
+
+      <?php
+        endforeach;
+      else:
+      ?>
+        <p>No products available</p>
+      <?php endif; ?>
+
+    </div>
+  </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
+////////////////////////////////////////////
+product.php :
+<?php
+require 'db.php';
+require 'includes/header.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    echo "<p class='container'>Invalid product</p>";
+    require 'includes/footer.php';
+    exit;
+}
+
+$stmt = $pdo->prepare("
+    SELECT id, name, price, image 
+    FROM products 
+    WHERE id = ? AND status = 'active'
+");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
+
+if (!$product) {
+    echo "<p class='container'>Product not found</p>";
+    require 'includes/footer.php';
+    exit;
+}
+
+$image = $product['image'] 
+    ? "admin/uploads/" . htmlspecialchars($product['image']) 
+    : "assets/img/no-image.png";
+?>
+
+<section class="product-single">
+  <div class="container product-wrapper">
+
+    <div class="product-image">
+      <img src="<?= $image ?>" alt="<?= htmlspecialchars($product['name']) ?>">
+    </div>
+
+    <div class="product-details">
+      <h2><?= htmlspecialchars($product['name']) ?></h2>
+      <p class="price"><?= number_format($product['price'], 2) ?> DA</p>
+
+      <p class="description">
+        This product is available now with high quality and best price.
+      </p>
+
+      <form method="post" action="add-to-cart.php">
+        <input type="hidden" name="id" value="<?= $product['id'] ?>">
+        <button class="btn add-cart">Add to Cart</button>
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
+//////////////////////////////////////////////
+cart.php :
+<?php
+require 'cart-functions.php';
+$items = getCartItems();
+$total = getCartTotal();
+?>
+
+<?php if ($items): ?>
+  <?php foreach ($items as $item): ?>
+    <p><?= $item['name'] ?> x <?= $item['qty'] ?> — <?= $item['price'] ?> DA</p>
+  <?php endforeach; ?>
+  <p><strong>Total: <?= $total ?> DA</strong></p>
+<?php else: ?>
+  <p>Your cart is empty</p>
+<?php endif; ?>
+//////////////////////////////////////////
+cart-functions.php :
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function addToCart($product) {
+    $id = $product['id'];
+    if (!isset($_SESSION['cart'][$id])) {
+        $_SESSION['cart'][$id] = [
+            'id' => $id,
+            'name' => $product['name'],
+            'price' => $product['price'],
+            'qty' => 1,
+            'image' => $product['image']
+        ];
+    } else {
+        $_SESSION['cart'][$id]['qty']++;
+    }
+}
+
+function getCartItems() {
+    return $_SESSION['cart'] ?? [];
+}
+
+function getCartTotal() {
+    $total = 0;
+    foreach (getCartItems() as $item) {
+        $total += $item['price'] * $item['qty'];
+    }
+    return $total;
+}
+
+function getCartCount() {
+    $count = 0;
+    foreach (getCartItems() as $item) {
+        $count += $item['qty'];
+    }
+    return $count;
+}
+
+function removeFromCart($id) {
+    unset($_SESSION['cart'][$id]);
+}
+?>
+//////////////////////////////////////////
+add-to-cart.php :
+<?php
+require 'db.php';
+require 'cart-functions.php';
+
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    header("Location: index.php");
+    exit;
+}
+
+// جلب المنتج من قاعدة البيانات
+$stmt = $pdo->prepare("SELECT id,name,price,image FROM products WHERE id=? AND status='active'");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
+
+if ($product) {
+    addToCart($product);
+}
+
+// إذا أردت إرسال رد JSON للسلة المنبثقة بدون إعادة تحميل
+$totalItems = getCartCount();
+$totalPrice = number_format(getCartTotal(), 2) . " DA";
+
+header('Content-Type: application/json');
+echo json_encode([
+    'success' => true,
+    'totalItems' => $totalItems,
+    'totalPrice' => $totalPrice
+]);
+exit;
+////////////////////////////////////////
+checkout.php :
+<form method="post" action="place-order.php">
+  <input name="name" required placeholder="Full Name">
+  <input name="email" required>
+  <input name="phone" required>
+  <textarea name="address" required></textarea>
+  <button>Place Order</button>
+</form>
+////////////////////////////////////////////////////////////
+place-order.php :
+<?php
+require 'db.php';
+require 'cart-functions.php';
+
+$items = getCartItems();
+if (!$items) die("Cart empty");
+
+$total = getCartTotal();
+
+$stmt = $pdo->prepare("
+  INSERT INTO orders (customer_name,email,phone,address,total)
+  VALUES (?,?,?,?,?)
+");
+$stmt->execute([
+  $_POST['name'],
+  $_POST['email'],
+  $_POST['phone'],
+  $_POST['address'],
+  $total
+]);
+
+$orderId = $pdo->lastInsertId();
+
+$stmtItem = $pdo->prepare("
+  INSERT INTO order_items
+  (order_id,product_id,product_name,price,quantity)
+  VALUES (?,?,?,?,?)
+");
+
+foreach ($items as $item) {
+    $stmtItem->execute([
+        $orderId,
+        $item['id'],
+        $item['name'],
+        $item['price'],
+        $item['qty']
+    ]);
+}
+
+unset($_SESSION['cart']);
+header("Location: thank-you.php");
+/////////////////////////////////////////////////
+db.php :
+<?php
+$host = "localhost";
+$db   = "topico";
+$user = "root";
+$pass = "";
+
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$db;charset=utf8",
+        $user,
+        $pass,
+        $options
+    );
+} catch (PDOException $e) {
+    exit("Database connection error");
+}
+?>
+////////////////////////////////////////////////
+contact.php :
+<?php require 'includes/header.php'; ?>
+
+<section class="contact-page">
+  <div class="container">
+    <h2>Contact Us</h2>
+
+    <form action="contact-submit.php" method="post">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required>
+      </div>
+
+      <div>
+        <label for="message">Message</label>
+        <textarea name="message" id="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info" style="margin-top:25px">
+      <p><strong>Email:</strong> info@chouaibeco.com</p>
+      <p><strong>Phone:</strong> +213 123 456 789</p>
+      <p><strong>Address:</strong> Algiers, Algeria</p>
+    </div>
+  </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
+///////////////////////////////////////////////
+about-us.php :
+<?php
+require 'includes/header.php';
+?>
+
+<section class="about-us">
+  <div class="container">
+    <h2>About Us</h2>
+    <p>Welcome to Chouaib Eco! We provide high-quality eco-friendly products for your daily needs. Our mission is to offer sustainable products that are good for you and the planet.</p>
+
+    <h3>Our Values</h3>
+    <ul>
+      <li>High quality products</li>
+      <li>Eco-friendly and sustainable</li>
+      <li>Customer satisfaction</li>
+      <li>Affordable prices</li>
+    </ul>
+
+    <h3>Our Story</h3>
+    <p>Chouaib Eco was founded with a vision to make eco-friendly products accessible to everyone. We carefully select each product to ensure quality, sustainability, and value.</p>
+  </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
+//////////////////////////////////////////////////
+all-products.php :
+<?php
+require 'db.php';
+require 'includes/header.php';
+
+// جلب جميع المنتجات النشطة
+$stmt = $pdo->prepare("SELECT id, name, price, image FROM products WHERE status='active' ORDER BY created_at DESC");
+$stmt->execute();
+$products = $stmt->fetchAll();
+?>
+
+<section class="products">
+  <div class="container">
+    <h2>All Products</h2>
+    <div class="products_grid">
+
+      <?php if ($products): ?>
+        <?php foreach ($products as $product): ?>
+          <div class="product-card">
+            <a href="product.php?id=<?= $product['id'] ?>" class="product-img">
+              <img src="admin/uploads/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
+            </a>
+            <div class="product-info">
+              <h4><?= htmlspecialchars($product['name']) ?></h4>
+              <p class="price"><?= number_format($product['price'], 2) ?> DA</p>
+              <a href="product.php?id=<?= $product['id'] ?>" class="btn">View Product</a>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <p>No products available</p>
+      <?php endif; ?>
+
+    </div>
+  </div>
+</section>
+
+<?php require 'includes/footer.php'; ?>
+/////////////////////////////////////////////////
+assets\js\main.js :
+// حدد السلة
+var Cart = document.querySelector('.Cart');
+var countItems = document.querySelector('.count_items');
+var priceCartHead = document.querySelector('.price_cart_head');
+var itemsInCart = document.querySelector('.items_in_Cart');
+
+// فتح وغلق السلة
+function open_Cart() {
+    Cart.classList.add("active");
+}
+function close_Cart() {
+    Cart.classList.remove("active");
+}
+
+// تحديث السلة ديناميكياً
+function updateCartUI(data) {
+    countItems.textContent = data.totalItems;
+    priceCartHead.textContent = data.totalPrice;
+
+    // تحديث محتوى السلة الجانبية
+    if (data.items.length > 0) {
+        itemsInCart.innerHTML = '';
+        data.items.forEach(item => {
+            const div = document.createElement('div');
+            div.classList.add('item_Cart');
+            div.innerHTML = `
+                <img src="admin/uploads/${item.image}" alt="${item.name}">
+                <h4>${item.name} x ${item.qty}</h4>
+                <div class="Delete_item" onclick="removeItem(${item.id})">
+                    <i class="fa-solid fa-trash"></i>
+                </div>
+            `;
+            itemsInCart.appendChild(div);
+        });
+    } else {
+        itemsInCart.innerHTML = '<p>Your cart is empty</p>';
+    }
+}
+
+// إزالة منتج من السلة
+function removeItem(id) {
+    fetch('remove-from-cart.php', {
+        method: 'POST',
+        body: new URLSearchParams({id: id})
+    })
+    .then(res => res.json())
+    .then(data => {
+        updateCartUI(data);
+    });
+}
+
+// إضافة منتج للسلة (AJAX)
+document.querySelectorAll('.add-cart').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        let form = btn.closest('form');
+        let formData = new FormData(form);
+
+        fetch('add-to-cart.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            updateCartUI(data);
+            open_Cart();
+        });
+    });
+});
+////////////////////////////////////////
+assets\css\style.css :
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  font-family: 'Rubik', sans-serif;
+}
+
+:root{
+  --main-color:#fcb700;
+  --dark-color:#222222;
+  --dark-red:#cc1111;
+  --parg-color:#666666;
+  --border-color:#6666662a;
+}
+
+body{
+  background: #f5f6f9;
+  margin-top: 180px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--parg-color);
+}
+
+h1,h2,h3,h4,h5,h6{
+  color: var(--dark-color);
+  margin-bottom: 10px;
+}
+
+p{
+  color: var(--parg-color);
+  margin-bottom: 15px;
+}
+
+.container{
+  width: 75%;
+  margin: auto;
+}
+
+@media(max-width:768px){
+  .container{
+    width: 90%;
+  }
+}
+
+/* ================= HEADER ================= */
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 10px 0;
+}
+
+header .top-nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+header .top-nav .logo img{
+  width: 150px;
+}
+
+header .top-nav .search{
+  flex: 1;
+  max-width: 500px;
+  border: 2px solid var(--main-color);
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+header .top-nav .search input{
+  width: 100%;
+  padding: 12px 140px 12px 15px;
+  outline: none;
+  border: none;
+  font-size: 14px;
+}
+
+header .top-nav .search button{
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 100%;
+  background-color: var(--main-color);
+  border: none;
+  color: var(--dark-color);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+header .top-nav .cart_header{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header .top-nav .cart_header .icon_cart{
+  position: relative;
+}
+
+header .top-nav .cart_header i{
+  color: var(--dark-color);
+  font-size: 20px;
+  border: 1px solid var(--border-color);
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+header .top-nav .cart_header i:hover{
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+header .top-nav .cart_header .count_items{
+  position: absolute;
+  top: -5px;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: #fff;
+  text-align: center;
+  line-height: 20px;
+  font-size: 13px;
+  border: 1px solid var(--border-color);
+}
+
+header .top-nav .cart_header .total_price{
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+header nav{
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+}
+
+header nav .container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+header nav ul{
+  display: flex;
+  gap: 40px;
+}
+
+header nav ul li{
+  position: relative;
+  padding: 5px 0;
+}
+
+header nav ul li a{
+  color: var(--dark-color);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+header nav ul li::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left:0;
+  width: 0%;
+  height: 2px;
+  background: var(--main-color);
+  transition: 0.3s ease-in-out;
+}
+
+header nav ul li:hover::after,
+header nav ul li.active::after{
+  width: 100%;
+}
+
+@media(max-width:768px){
+  header .top-nav{
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  header .top-nav .search{
+    width: 100%;
+  }
+
+  header nav .container{
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header nav ul{
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ================= CART ================= */
+.Cart{
+  position: fixed;
+  top: 0;
+  right: -400px;
+  bottom: 0;
+  background: #fff;
+  z-index: 1100;
+  padding: 30px;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 400px;
+  transition: 0.8s ease;
+}
+
+.Cart.active{
+  right: 0;
+}
+
+.Cart .top_Cart{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.Cart .top_Cart .close_Cart{
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.Cart .top_Cart h3{
+  font-size: 18px;
+}
+
+.Cart .top_Cart h3 span{
+  font-size: 14px;
+  color: var(--parg-color);
+  font-weight: normal;
+}
+
+.Cart .items_in_Cart{
+  padding: 20px 0;
+  border-block: 1px solid var(--border-color);
+  margin-block: 20px;
+  min-height: 100px;
+}
+
+.Cart .item_Cart{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.Cart .item_Cart:last-child{
+  margin-bottom: 0;
+}
+
+.Cart .item_Cart img{
+  width: 100px;
+}
+
+.Cart .item_Cart h4{
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.Cart .item_Cart .Delete_item i{
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.Cart .item_Cart .Delete_item i:hover{
+  color: var(--dark-red);
+  transform: scale(1.2);
+}
+
+.Cart .button_Cart .total{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 18px;
+}
+
+.Cart .button_Cart button,
+.Cart .button_Cart .btp_Cart{
+  width: 100%;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--dark-color);
+  background: var(--main-color);
+  transition: 0.3s ease;
+}
+
+.Cart .button_Cart a{
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 2px solid var(--main-color);
+  padding: 14px 0;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-color);
+  background: #fff;
+  transition: 0.3s ease;
+}
+
+.Cart .button_Cart a:hover{
+  background: var(--main-color);
+  color: #fff;
+}
+
+/* ================= PRODUCTS GRID ================= */
+.products {
+  margin: 50px 0;
+}
+
+.products_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-img {
+  display: block;
+  height: 220px;
+  background: #f5f6f9;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-info {
+  padding: 15px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-info h4 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.product-info .price {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--main-color);
+  margin-bottom: 15px;
+}
+
+.product-info .btn {
+  display: inline-block;
+  padding: 10px 0;
+  border: 2px solid var(--main-color);
+  border-radius: 5px;
+  color: var(--dark-color);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.product-info .btn:hover {
+  background: var(--main-color);
+  color: #fff;
+}
+
+/* ================= PRODUCT SINGLE ================= */
+.product-single {
+  margin: 60px 0;
+}
+
+.product-wrapper {
+  display: flex;
+  gap: 40px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.product-image {
+  width: 45%;
+  background: #f5f6f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.product-details {
+  width: 55%;
+}
+
+.product-details h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.product-details .price {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--main-color);
+  margin-bottom: 20px;
+}
+
+.product-details .description {
+  font-size: 14px;
+  margin-bottom: 25px;
+  color: var(--parg-color);
+}
+
+.product-details .add-cart {
+  padding: 12px 30px;
+  background: var(--main-color);
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--dark-color);
+  transition: 0.3s;
+}
+
+.product-details .add-cart:hover {
+  background: #e5a900;
+}
+
+/* ================= ABOUT US & CONTACT ================= */
+.about-us, .contact-page{
+  margin: 60px 0;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.about-us h2, .contact-page h2{
+  margin-bottom: 20px;
+}
+
+.contact-page form{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-page input, 
+.contact-page textarea{
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  width: 100%;
+}
+
+.contact-page button{
+  padding: 12px;
+  background: var(--main-color);
+  border: none;
+  color: var(--dark-color);
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.contact-page button:hover{
+  background: #e5a900;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .product-wrapper {
+    flex-direction: column;
+  }
+  .product-image, .product-details{
+    width: 100%;
+  }
+}
+
+

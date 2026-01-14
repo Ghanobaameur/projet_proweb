@@ -3,7 +3,6 @@ include "auth.php";
 include "db.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
   $name   = $_POST['name'];
   $price  = $_POST['price'];
   $status = $_POST['status'];
@@ -24,15 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $stmt->execute();
 
   header("Location: products.php");
+  exit;
 }
+
+include "includes/head.php";
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Add Product</title>
-  <link rel="stylesheet" href="assets/css/admin.css">
-</head>
-<body>
 
 <div class="admin-container">
 <?php include "includes/sidebar.php"; ?>
@@ -40,7 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="main">
 <?php include "includes/header.php"; ?>
 
-<h2>Add Product</h2>
+<div class="page-header">
+  <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+  <a href="products.php" class="btn-edit">
+    <i class="fas fa-arrow-left"></i>
+    Back to Products
+  </a>
+</div>
 
 <form method="POST" enctype="multipart/form-data" class="form-box">
   <input type="text" name="name" placeholder="Product name" required>
@@ -51,13 +52,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <option value="inactive">Inactive</option>
   </select>
 
-  <input type="file" name="image">
+  <input type="file" name="image" accept="image/*">
 
-  <button class="btn">Save</button>
+  <button class="btn-primary" type="submit">
+    <i class="fas fa-save"></i>
+    Save Product
+  </button>
 </form>
 
 </main>
 </div>
 
+<script src="assets/js/main.js"></script>
 </body>
 </html>

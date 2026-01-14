@@ -5,8 +5,12 @@ include "db.php";
 $id = (int)$_GET['id'];
 $product = $conn->query("SELECT * FROM products WHERE id=$id")->fetch_assoc();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$product) {
+  header("Location: products.php");
+  exit;
+}
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $name   = $_POST['name'];
   $price  = $_POST['price'];
   $status = $_POST['status'];
@@ -28,15 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   $stmt->execute();
   header("Location: products.php");
+  exit;
 }
+
+include "includes/head.php";
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Edit Product</title>
-  <link rel="stylesheet" href="assets/css/admin.css">
-</head>
-<body>
 
 <div class="admin-container">
 <?php include "includes/sidebar.php"; ?>
@@ -44,24 +44,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="main">
 <?php include "includes/header.php"; ?>
 
-<h2>Edit Product</h2>
+<div class="page-header">
+  <h2><i class="fas fa-edit"></i> Edit Product</h2>
+  <a href="products.php" class="btn-edit">
+    <i class="fas fa-arrow-left"></i>
+    Back to Products
+  </a>
+</div>
 
 <form method="POST" enctype="multipart/form-data" class="form-box">
-  <input type="text" name="name" value="<?= htmlspecialchars($product['name']) ?>" required>
-  <input type="number" step="0.01" name="price" value="<?= $product['price'] ?>" required>
+  <input type="text" name="name" value="<?= htmlspecialchars($product['name']) ?>" placeholder="Product name" required>
+  
+  <input type="number" step="0.01" name="price" value="<?= $product['price'] ?>" placeholder="Price" required>
 
   <select name="status">
     <option value="active" <?= $product['status']=='active'?'selected':'' ?>>Active</option>
     <option value="inactive" <?= $product['status']=='inactive'?'selected':'' ?>>Inactive</option>
   </select>
 
-  <input type="file" name="image">
+  <?php if ($product['image']): ?>
+  <div style="margin-bottom: 15px;">
+    <img src="uploads/<?= $product['image'] ?>" style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
+    <p style="font-size: 12px; color: #6b7280; margin-top: 5px;">Current Image</p>
+  </div>
+  <?php endif; ?>
 
-  <button class="btn">Update</button>
+  <input type="file" name="image" accept="image/*">
+  <small style="color: #6b7280; display: block; margin-top: -10px; margin-bottom: 15px;">Leave empty to keep current image</small>
+
+  <button class="btn-primary" type="submit">
+    <i class="fas fa-save"></i>
+    Update Product
+  </button>
 </form>
 
 </main>
 </div>
 
+<script src="assets/js/main.js"></script>
 </body>
 </html>
